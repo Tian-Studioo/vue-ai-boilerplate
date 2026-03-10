@@ -12,6 +12,18 @@
 ### Code Style
 - No semicolons, single quotes, 2-space indent, 100 char line width
 - Template literals for string concatenation
+- Arrow functions assigned to `const` — never `function` declarations
+  - ✓ `const fetchUser = async (id) => { ... }`
+  - ✗ `function fetchUser(id) { ... }`
+
+### CSS / SCSS
+- All class names must follow BEM (Block__Element--Modifier)
+  - ✓ `.user-card`, `.user-card__avatar`, `.user-card--featured`
+  - ✗ `.userCard`, `.avatar`, `.featuredCard`
+- SCSS nesting must not exceed 3 levels deep
+- Never write styles inside `<style>` block — create a `.scss` file alongside the component and `@import` it
+  - ✓ `<style scoped>@import './UserCard.scss';</style>`
+  - ✗ `<style scoped>.user-card { ... }</style>`
 
 ### Naming
 - Variables/functions: camelCase
@@ -49,6 +61,10 @@
 - `process.env.X` — use import.meta.env.VITE_X
 - Numbers inline: `if (count > 25)` — use named constants
 - Vague names: data, temp, info, obj, x, d
+- `function myFn() {}` — use `const myFn = () => {}`
+- Inline CSS in `<style>` block — create `.scss` file and `@import`
+- Non-BEM class names: `.cardTitle` → `.card__title`, `.featuredCard` → `.card--featured`
+- SCSS nesting deeper than 3 levels
 
 ## Testing
 - Test files: src/__tests__/Name.spec.js

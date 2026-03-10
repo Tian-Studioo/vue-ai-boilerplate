@@ -154,6 +154,24 @@ const email = user.email
 function displayUser(user) { const name = user.name ... }
 ```
 
+### 3.6 — Arrow Functions; No `function` Declarations
+Always use arrow functions assigned to `const`. Never use `function` keyword declarations.
+
+```js
+// ✓
+const fetchUser = async (userId) => {
+  return await api.get(`/users/${userId}`)
+}
+const formatName = (user) => `${user.firstName} ${user.lastName}`
+
+// ✗
+function fetchUser(userId) { ... }
+async function formatName(user) { ... }
+```
+
+> Exception: Vue composables exported as named functions are also acceptable
+> (`export function useCounter() {}`) since they rely on hoisting semantics in some tooling.
+
 ---
 
 ## Section 4: Function Rules

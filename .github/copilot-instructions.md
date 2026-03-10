@@ -23,6 +23,12 @@ This file defines standing rules for GitHub Copilot when working in this Vue 3 p
 - Single quotes for strings (`'example'`, not `"example"`)
 - 2-space indentation
 - Template literals for string concatenation: `` `Hello ${name}` ``
+- Arrow functions assigned to `const` — never `function` declarations
+
+### CSS / SCSS
+- All CSS class names must follow **BEM** (Block__Element--Modifier)
+- SCSS nesting must not exceed **3 levels** deep
+- Never write styles directly in `<style>` — create a `.scss` file alongside the component and `@import` it
 
 ### Naming
 - Variables and functions: `camelCase`
@@ -77,6 +83,18 @@ if (items.length > 25)
 // ✗ Vague names
 const data = fetchUser()
 const temp = computeTotal()
+
+// ✗ function declaration (use arrow function)
+function myFunction() {}      // → const myFunction = () => {}
+
+// ✗ Inline styles in <style> block
+// <style scoped>.card { ... }</style>  → create CardName.scss and @import it
+
+// ✗ Non-BEM class names
+// .cardTitle, .featuredCard  → .card__title, .card--featured
+
+// ✗ SCSS nesting deeper than 3 levels
+// .a { .b { .c { .d { ... } } } }  → refactor or use BEM modifiers
 ```
 
 ---

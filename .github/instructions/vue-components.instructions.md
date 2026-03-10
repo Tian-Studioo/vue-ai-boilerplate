@@ -175,6 +175,78 @@ If a component exceeds these limits, extract logic to composable or split into s
 
 ---
 
+## CSS / SCSS Rules
+
+### No Inline Styles in `<style>` Block
+Never write CSS rules directly inside the `<style>` block. Create a dedicated `.scss` (or `.css`) file and import it.
+
+```vue
+<!-- ✓ -->
+<style scoped>
+@import './UserCard.scss';
+</style>
+
+<!-- ✗ -->
+<style scoped>
+.user-card {
+  display: flex;
+  padding: 16px;
+}
+</style>
+```
+
+Place the style file alongside the component:
+```
+components/UserCard/
+  UserCard.vue
+  UserCard.scss
+```
+
+### BEM Naming Convention
+All CSS class names must follow Block__Element--Modifier (BEM) pattern.
+
+```scss
+// ✓ BEM
+.user-card {}                    // Block
+.user-card__avatar {}            // Element
+.user-card__name {}              // Element
+.user-card--featured {}          // Modifier
+.user-card__avatar--large {}     // Element + Modifier
+
+// ✗ Non-BEM
+.userCard {}
+.avatar {}
+.card-name-text {}
+.featured-card {}
+```
+
+### SCSS Max Nesting: 3 Levels
+SCSS nesting must not exceed 3 levels deep.
+
+```scss
+// ✓ — 3 levels max
+.user-card {                        // level 1
+  &__body {                         // level 2
+    &--highlighted {                // level 3
+      color: red;
+    }
+  }
+}
+
+// ✗ — 4+ levels
+.user-card {
+  &__body {
+    &--highlighted {
+      span {                        // level 4 — too deep
+        color: red;
+      }
+    }
+  }
+}
+```
+
+---
+
 ## data-testid Convention
 
 Add `data-testid` to all interactive and key structural elements:
