@@ -4,9 +4,48 @@ This guide walks you through initializing a real project from this template.
 
 ---
 
-## Quick Start (3 steps)
+## Quick Start
 
-### Step 1 — Rename and configure your project
+### Automated setup (recommended)
+
+Run the interactive setup script **once** right after cloning:
+```bash
+npm run project:setup
+```
+
+or
+```bash
+bash scripts/setup.sh
+```
+
+The script will:
+- Ask for your project name, description, API URL, team name, etc.
+- Replace all `YOUR_*` placeholders in config and AI instruction files
+- Create `.env.local` pre-filled with your values
+- Install npm dependencies
+- Reset git history and make a clean initial commit
+- (Optional) Set your new git remote
+
+After the script finishes, continue with **Step 2** below to fill in the remaining details that require longer descriptions (data models, business domain, roles, etc.).
+
+---
+
+### Manual setup (step by step)
+
+#### Step 0 — Reset git history
+
+```bash
+rm -rf .git
+git init
+git add .
+git commit -m "chore: initial project from vue-ai-boilerplate"
+
+# Connect to your own repository
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin main
+```
+
+#### Step 1 — Rename and configure your project
 
 Replace all `YOUR_*` placeholders. See the [Placeholder Reference](#placeholder-reference) below for every location.
 
@@ -18,7 +57,7 @@ The fastest way is to use the Claude Code wizard:
 
 Or do it manually by editing the files listed in [Placeholder Reference](#placeholder-reference).
 
-### Step 2 — Set up environment variables
+#### Step 2 — Set up environment variables
 
 ```bash
 cp .env.example .env.local
@@ -130,7 +169,7 @@ In VS Code with GitHub Copilot, use these prompts (from `.github/prompts/`):
 ### How to use `project-inject.prompt.md`
 
 1. Open GitHub Copilot Chat in VS Code (`Ctrl+Shift+I` / `Cmd+Shift+I`)
-2. Click the **paperclip icon** → **Attach prompt file** → select `project-inject.prompt.md`  
+2. Click the **paperclip icon** → **Attach prompt file** → select `project-inject.prompt.md`
    _(or type `/project-inject` if the prompt is registered as a slash command)_
 3. The agent will display a form — **fill in every field** and send it back
 4. Review the summary table and confirm with **YES**
