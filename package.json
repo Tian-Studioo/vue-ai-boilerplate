@@ -14,10 +14,7 @@
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/",
-    "lang:en": "node scripts/switch-lang.js en",
-    "lang:vn": "node scripts/switch-lang.js vn",
-    "lang:status": "node scripts/switch-lang.js status"
+    "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
     "pinia": "^3.0.4",

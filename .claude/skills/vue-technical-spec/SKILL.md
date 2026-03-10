@@ -145,8 +145,6 @@ import { useUserStore } from '@/stores/userStore'
 | `npm run test:e2e` | `start-server-and-test preview ... cypress run` | Run E2E against preview build |
 | `npm run lint` | `run-s lint:*` | Run oxlint + eslint with auto-fix |
 | `npm run format` | `prettier --write src/` | Format all src files |
-| `npm run lang:en` | `node scripts/switch-lang.js en` | Switch AI config to English |
-| `npm run lang:vn` | `node scripts/switch-lang.js vn` | Switch AI config to Vietnamese |
 
 ---
 

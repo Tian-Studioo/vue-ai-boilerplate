@@ -25,65 +25,21 @@ cp .env.example .env.local
 # Then edit .env.local with your real values
 ```
 
-### Step 3 — Choose AI language
-
-```bash
-npm run lang:en   # English (default)
-npm run lang:vn   # Vietnamese
-npm run lang:status  # Check current language
-```
-
----
-
 ## AI Tool Configuration
 
 This template ships with configs for 3 AI tools:
 
-| Tool | Config Location | Active Files |
-|------|----------------|--------------|
-| Claude Code | `.claude/` | Managed by `npm run lang:*` |
-| GitHub Copilot | `.github/` | Managed by `npm run lang:*` |
-| Cursor | `.cursorrules` | Single file (language-agnostic) |
-
-### Language System
-
-```
-.claude/
-  skills-en/        ← English skill files
-  skills-vn/        ← Vietnamese skill files
-  skills/           ← ACTIVE (copied by switch-lang.js)
-  agents-en/
-  agents-vn/
-  agents/           ← ACTIVE
-  commands-en/
-  commands-vn/
-  commands/         ← ACTIVE
-
-.github/
-  instructions-en/
-  instructions-vn/
-  instructions/     ← ACTIVE
-  agents-en/
-  agents-vn/
-  agents/           ← ACTIVE
-  prompts-en/
-  prompts-vn/
-  prompts/          ← ACTIVE
-  copilot-instructions.en.md
-  copilot-instructions.vn.md
-  copilot-instructions.md   ← ACTIVE
-```
-
-Running `npm run lang:vn` copies all `*-vn/` dirs to their active counterparts.
-
----
+| Tool | Config Location |
+|------|----------------|
+| Claude Code | `.claude/` |
+| GitHub Copilot | `.github/` |
+| Cursor | `.cursorrules` |
 
 ## Placeholder Reference
 
 > Replace ALL tokens below when starting a real project.
 
 ### `.claude/skills/project-context/SKILL.md`
-_(also `.claude/skills-en/project-context/SKILL.md` and `.claude/skills-vn/project-context/SKILL.md`)_
 
 | Token | Replace with |
 |-------|-------------|
@@ -102,7 +58,6 @@ _(also `.claude/skills-en/project-context/SKILL.md` and `.claude/skills-vn/proje
 | `YOUR_ISSUE_TRACKER_URL` | Jira / Linear / GitHub Projects URL |
 
 ### `.github/instructions/project-context.instructions.md`
-_(also `instructions-en/` and `instructions-vn/`)_
 
 Same tokens as the Claude skill above — must stay in sync.
 
@@ -140,9 +95,6 @@ VITE_APP_NAME=YOUR_PROJECT_NAME → Your project name
 | `npm run test:e2e` | Run Cypress E2E tests |
 | `npm run lint` | Lint + auto-fix |
 | `npm run format` | Format with Prettier |
-| `npm run lang:en` | Switch AI configs to English |
-| `npm run lang:vn` | Switch AI configs to Vietnamese |
-| `npm run lang:status` | Show current AI language |
 
 ---
 
@@ -167,6 +119,7 @@ In VS Code with GitHub Copilot, use these prompts (from `.github/prompts/`):
 
 | Prompt | Purpose |
 |--------|---------|
+| `project-inject.prompt.md` | **Setup wizard** — fill all YOUR_* placeholders |
 | `implement.prompt.md` | Full feature workflow |
 | `task.prompt.md` | Single task |
 | `review.prompt.md` | Code review |
@@ -174,17 +127,28 @@ In VS Code with GitHub Copilot, use these prompts (from `.github/prompts/`):
 | `ui-spec.prompt.md` | Component spec design |
 | `quality-fix.prompt.md` | Quality gate |
 
+### How to use `project-inject.prompt.md`
+
+1. Open GitHub Copilot Chat in VS Code (`Ctrl+Shift+I` / `Cmd+Shift+I`)
+2. Click the **paperclip icon** → **Attach prompt file** → select `project-inject.prompt.md`  
+   _(or type `/project-inject` if the prompt is registered as a slash command)_
+3. The agent will display a form — **fill in every field** and send it back
+4. Review the summary table and confirm with **YES**
+5. The agent replaces all `YOUR_*` tokens across all AI config files automatically
+6. Verify with: `grep -r "YOUR_" .claude/skills .github/instructions CLAUDE.md`
+
 ---
 
 ## Checklist: New Project Setup
 
 - [ ] Run `npm install`
-- [ ] Copy `.env.example` → `.env.local` and fill values
-- [ ] Replace all `YOUR_*` tokens (see [Placeholder Reference](#placeholder-reference))
-- [ ] Set language: `npm run lang:en` or `npm run lang:vn`
+- [ ] Fill all `YOUR_*` placeholders — choose one method:
+  - **GitHub Copilot (VS Code)**: attach `project-inject.prompt.md` in Copilot Chat
+  - **Claude Code**: run `/project-inject`
+  - **Manual**: edit files listed in [Placeholder Reference](#placeholder-reference)
+- [ ] Copy `.env.example` → `.env.local` and fill real values
 - [ ] Test quality gate: `npm run lint && npm run test:unit && npm run build`
 - [ ] Push to GitHub — CI will run automatically via `.github/workflows/ci.yml`
-- [ ] (Optional) Run `/project-inject` in Claude Code to fill context interactively
 
 ---
 
@@ -192,9 +156,8 @@ In VS Code with GitHub Copilot, use these prompts (from `.github/prompts/`):
 
 | Location | Files |
 |----------|-------|
-| `.claude/` (EN+VN skills, agents, commands) | 30 files |
-| `.github/` (EN+VN instructions, agents, prompts) | 26 files |
-| Root | CLAUDE.en.md, CLAUDE.vn.md, CLAUDE.md, .claudelang, .cursorrules |
-| Scripts | scripts/switch-lang.js |
+| `.claude/` (skills, agents, commands) | 10 files |
+| `.github/` (instructions, agents, prompts) | 9 files |
+| Root | CLAUDE.md, .cursorrules |
 
-**Total: ~67 files** — all generated from this template.
+**Total: ~21 files** — all generated from this template.

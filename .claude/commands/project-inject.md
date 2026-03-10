@@ -1,6 +1,6 @@
 ---
 name: project-inject
-description: Interactive setup wizard that fills all YOUR_* placeholder tokens in the project-context skill for both EN and VN languages. Run this ONCE when starting a real project from this template. Guides you through each placeholder with examples.
+description: Interactive setup wizard that fills all YOUR_* placeholder tokens in the project-context skill. Run this ONCE when starting a real project from this template. Guides you through each placeholder with examples.
 ---
 
 # /project-inject — Project Context Setup Wizard
@@ -62,15 +62,8 @@ Ask the user each question, then collect all answers before making any edits:
 
 ## After Collecting Answers
 
-Update both files:
-1. `.claude/skills-en/project-context/SKILL.md`
-2. `.claude/skills-vn/project-context/SKILL.md`
-
-Also update the active skill if language is set:
-```bash
-cat .claudelang   # check active language
-```
-Then update `.claude/skills/project-context/SKILL.md` (active copy).
+Update the file:
+1. `.claude/skills/project-context/SKILL.md`
 
 Replace each `YOUR_*` token with the collected answer.
 Remove all `# TODO [PROJECT]:` comment blocks after replacement.
@@ -86,9 +79,7 @@ After updating, display a summary:
 
 Project: [name]
 Files updated:
-  - .claude/skills-en/project-context/SKILL.md
-  - .claude/skills-vn/project-context/SKILL.md
-  - .claude/skills/project-context/SKILL.md (active)
+  - .claude/skills/project-context/SKILL.md
 
 Placeholders replaced: [count]
 

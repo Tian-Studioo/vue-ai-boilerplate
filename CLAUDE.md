@@ -34,7 +34,6 @@
 
 - [ ] Run `date` command to confirm current date/time
 - [ ] Execute `project-context` skill to understand project prerequisites
-- [ ] Check `.claudelang` to confirm active language
 
 ### Step 1: Task Preparation
 **Trigger**: When starting any work involving Edit/Write/MultiEdit tools
@@ -135,9 +134,6 @@ npm run test:unit    # Run Vitest unit tests
 npm run test:e2e     # Run Cypress E2E tests
 npm run lint         # Run oxlint + eslint with auto-fix
 npm run format       # Run prettier
-npm run lang:en      # Switch AI config to English
-npm run lang:vn      # Switch AI config to Vietnamese
-npm run lang:status  # Show current active language
 ```
 
 ---
