@@ -1,0 +1,57 @@
+# Vue AI Boilerplate — Cursor Rules
+
+## Stack
+- Vue 3.5 with `<script setup>` (Composition API ONLY)
+- Pinia ^3 (composition store API)
+- Vue Router ^5 with lazy-loaded routes
+- Vite with `@/` alias → `src/`
+- JavaScript ES Modules (NOT TypeScript)
+
+## Always Apply
+
+### Code Style
+- No semicolons, single quotes, 2-space indent, 100 char line width
+- Template literals for string concatenation
+
+### Naming
+- Variables/functions: camelCase
+- Components: PascalCase
+- Composables: use + PascalCase (useUserProfile, NOT userProfile)
+- Constants: SCREAMING_SNAKE_CASE
+- Booleans: is/has/can prefix (isLoading, hasError)
+- Events: kebab-case (confirm-delete, form-submit)
+
+### Functions (most important rules)
+- ONE responsibility per function — if you write "and", split it
+- Maximum 2 parameters; use options object for more
+- Names must be verbs (fetchUser, not user or getUser)
+- No side effects outside stated purpose
+
+### Vue
+- Always `<script setup>` — never Options API, never class components
+- SFC order: `<script setup>` → `<template>` → `<style scoped>`
+- `v-for` always needs `:key` with a unique stable id
+- Never put `v-if` and `v-for` on the same element
+- No inline styles — use scoped CSS classes
+
+### Environment
+- `import.meta.env.VITE_*` for env vars (NOT process.env)
+- Never put secrets/API keys in frontend code
+
+### State
+- Pinia composition API: ref() = state, computed() = getters, functions = actions
+- No mutable global variables
+
+## Anti-Patterns (never generate)
+- `export default { data() {} }` — Options API
+- `var x = ...` — use const/let
+- `value == null` — use strict ===
+- `process.env.X` — use import.meta.env.VITE_X
+- Numbers inline: `if (count > 25)` — use named constants
+- Vague names: data, temp, info, obj, x, d
+
+## Testing
+- Test files: src/__tests__/Name.spec.js
+- Pattern: Arrange → Act → Assert (AAA)
+- Selectors: data-testid attributes only
+- Mock external deps: vi.fn(), vi.mock()
