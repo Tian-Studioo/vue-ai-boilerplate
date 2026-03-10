@@ -56,6 +56,14 @@ describe('ComponentName', () => {
 npm run lint && npm run test:unit && npm run build
 ```
 
+### 6. Config Sync
+
+After quality gate passes, invoke the **config-sync** agent:
+- It detects what files were changed and maps them to config areas
+- Proposes specific updates to `.claude/skills/` and `.github/instructions/`
+- Waits for approval before writing
+- If no config-relevant files changed → skips automatically
+
 ---
 
 ## Auto-Stop Rules

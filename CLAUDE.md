@@ -61,6 +61,14 @@
 - [ ] For non-implementation tasks: verify against principles from `rule-advisor`
 - [ ] Confirm zero errors and report completion
 
+### Step 4.5: Config Sync (mandatory after every implementation)
+
+- [ ] Invoke `config-sync` agent (using Task tool)
+- [ ] Agent detects changed files, maps to affected config areas, proposes updates
+- [ ] Review proposed changes — approve, select items, or skip
+- [ ] On approval: config-sync writes to both `.claude/skills/` and `.github/instructions/` pairs
+- [ ] If config-sync reports "no updates needed", proceed directly to completion
+
 ---
 
 ## Auto-stop Triggers
@@ -113,6 +121,7 @@ Create temporary work files in `./tmp/` directory (project root). Delete upon co
 | `/review` | Check code compliance vs Vue + standards | Post-implementation |
 | `/diagnose` | Root cause analysis workflow | Debugging, troubleshooting |
 | `/project-inject` | Set up project-context skill | First time on a new project |
+| `/sync-config` | Manually sync agent config files | After merges, manual edits, or bulk refactors |
 
 ---
 

@@ -100,7 +100,22 @@ Apply quality-fixer if any failures.
 
 ---
 
-## Step 7: Commit-Ready Report
+## Step 7: Config Sync
+
+After all quality checks pass, invoke the **config-sync** agent to update agent knowledge files.
+
+The config-sync agent will:
+1. Detect all files changed during this implementation (`git diff --name-only HEAD`)
+2. Map changed files to affected config areas (stores, domains, API, patterns)
+3. Read current `.claude/skills/` and `.github/instructions/` files
+4. Propose specific, minimal additions to any outdated sections
+5. Wait for approval, then update **both** `.claude/skills/` and `.github/instructions/` pairs
+
+If config-sync reports "no updates needed", proceed directly to Step 8.
+
+---
+
+## Step 8: Commit-Ready Report
 
 ```markdown
 ## Implementation Complete
