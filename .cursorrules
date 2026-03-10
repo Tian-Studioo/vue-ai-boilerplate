@@ -55,3 +55,34 @@
 - Pattern: Arrange → Act → Assert (AAA)
 - Selectors: data-testid attributes only
 - Mock external deps: vi.fn(), vi.mock()
+
+## Mandatory Workflow
+
+Apply this 5-step workflow for any task that involves editing files.
+
+### Step 1 — Context Load
+- Before touching any file, read relevant standards: coding-standards, vue-rules, project-context
+- Check existing patterns in the codebase that relate to the task
+- This step is read-only — no edits occur here
+
+### Step 2 — Advise
+- Validate the planned approach against Vue rules and coding standards
+- Confirm: does the plan follow SRP, naming conventions, component structure rules?
+- If multiple approaches exist, pick the one that best matches existing patterns
+
+### Step 3 — Implement
+- Follow TDD: write failing tests first → minimum implementation → refactor
+- Keep changes focused — do not improve unrelated code while implementing
+- Update progress checkpoint every 3 file edits
+
+### Step 4 — Quality Gate
+```bash
+npm run lint && npm run test:unit && npm run build
+```
+- All three phases must pass before calling the task done
+- Fix lint errors in the changed files; do not suppress warnings with inline ignores
+
+### Step 5 — Config Sync
+- Review which files were changed during the task
+- If any new pattern, convention, or architectural decision was introduced, update the relevant rule section in this file (.cursorrules)
+- Keep rules concrete and example-driven — no vague prose

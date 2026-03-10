@@ -29,13 +29,13 @@
 
 ## Mandatory Execution Process
 
-### Session Initialization
+### Step 1: Context Load
 **Trigger**: Before responding to the first user message in a new session
 
 - [ ] Run `date` command to confirm current date/time
 - [ ] Execute `project-context` skill to understand project prerequisites
 
-### Step 1: Task Preparation
+### Step 2: Advise
 **Trigger**: When starting any work involving Edit/Write/MultiEdit tools
 
 - [ ] Execute `rule-advisor` sub-agent (using Task tool)
@@ -44,24 +44,24 @@
   - Reflect first action guidance as first action
   - Record warning patterns as checkpoints during execution
 
-### Step 2: Implementation Planning
+### Step 3: Implement — Plan
 
 - [ ] Investigate impact scope and identify related files
 - [ ] Present implementation approach to user
 - [ ] Use AskUserQuestion to obtain explicit approval before editing
 
-### Step 3: Implementation Execution
+### Step 3: Implement — Execute
 
 - [ ] Execute Edit/Write/MultiEdit following the approved approach
 - [ ] Update tasks with TaskUpdate every 3 file edits (confirm progress and direction)
 
-### Step 4: Quality Verification
+### Step 4: Quality Gate
 
 - [ ] For implementation tasks: execute `quality-fixer` sub-agent (using Task tool)
 - [ ] For non-implementation tasks: verify against principles from `rule-advisor`
 - [ ] Confirm zero errors and report completion
 
-### Step 4.5: Config Sync (mandatory after every implementation)
+### Step 5: Config Sync (mandatory after every implementation)
 
 - [ ] Invoke `config-sync` agent (using Task tool)
 - [ ] Agent detects changed files, maps to affected config areas, proposes updates

@@ -91,6 +91,36 @@ const temp = computeTotal()
 
 ---
 
+## Mandatory Workflow
+
+Apply this 5-step workflow for any task that involves editing files.
+
+### Step 1 — Context Load
+- Invoke `@rule-advisor` to read relevant standards and project-context before touching any file
+- This step is read-only — no edits occur here
+
+### Step 2 — Advise
+- `@rule-advisor` validates the planned approach against Vue rules and coding standards
+- Output: confirmed approach or alternative recommendation
+
+### Step 3 — Implement
+- Follow TDD: write failing tests first → minimum implementation → refactor
+- Execute approved edits; update progress every 3 file changes
+
+### Step 4 — Quality Gate
+```bash
+npm run lint && npm run test:unit && npm run build
+```
+- Invoke `@quality-fixer` to run all checks and auto-fix issues
+- All three phases must pass — do not skip on "minor" changes
+
+### Step 5 — Config Sync
+- Invoke `@config-sync` to detect changed files and propose knowledge updates
+- Agent maps changes to affected `.claude/skills/` and `.github/instructions/` pairs
+- Review and approve updates; skip only if config-sync reports "no updates needed"
+
+---
+
 ## Instructions Index
 
 Additional context-specific instructions:
